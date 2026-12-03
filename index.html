@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI×ワイン活用コラム 第1回｜セールで「本当に買う価値がある」ワインを探す</title>
+<meta name="description" content="AIアシスタント Muse にセールのリンクとプロンプトを渡すだけで、全件チェックして掘り出し物を絞り込む方法を、実際のセールで実演します。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sunrise28000.github.io/wine-ai-column/images/2026-12-03.webp">
+<meta property="og:title" content="AI×ワイン活用コラム 第1回｜セールで「本当に買う価値がある」ワインを探す">
+<meta property="og:description" content="セールのリンク＋プロンプトを渡すだけ。AIが全件チェックして掘り出し物を絞り込む方法を実演。">
+<meta property="og:image" content="https://sunrise28000.github.io/wine-ai-column/images/2026-12-03.webp">
+<style>
+  :root{
+    --bg:#17100d; --bg2:#241610; --card:#fffaf3; --ink:#2a1a12;
+    --muted:#7a6558; --accent:#8e2434; --accent2:#c9a227; --line:#e7d9c8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 420px,#f4ead9 420px,#f4ead9 100%);
+    color:var(--ink); line-height:1.8;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+  header{text-align:center;color:#f7ead2;padding:52px 16px 30px}
+  header .kicker{letter-spacing:.3em;font-size:12px;color:var(--accent2);text-transform:uppercase;margin-bottom:14px}
+  header h1{font-size:clamp(24px,4.6vw,38px);font-weight:700;line-height:1.4}
+  header p{margin-top:14px;font-size:14px;color:#e8d5b5}
+  .hero{width:100%;border-radius:14px;display:block;box-shadow:0 12px 30px rgba(30,10,0,.3)}
+  section{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:28px 30px;margin-top:26px;box-shadow:0 8px 22px rgba(30,10,0,.10);
+  }
+  h2{font-size:21px;line-height:1.5;margin-bottom:12px;border-left:5px solid var(--accent);padding-left:12px}
+  h3{font-size:17px;margin:20px 0 8px}
+  p{font-size:15px;margin-bottom:10px}
+  ul,ol{margin:6px 0 12px 22px;font-size:15px}
+  li{margin-bottom:5px}
+  .prompt{
+    background:#241610;color:#f4ead9;border-radius:10px;padding:20px 22px;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+    font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin:12px 0;
+  }
+  .note{background:#f7ecd7;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px;margin:12px 0}
+  .warn{background:#fbeeee;border:1px solid #e3b7bc;border-radius:10px;padding:14px 18px;font-size:14px;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+  th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+  th{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;font-size:12px;letter-spacing:.05em;color:var(--muted)}
+  td.price{white-space:nowrap;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}
+  .best{background:#fdf3d8}
+  .tag{display:inline-block;background:var(--accent);color:#fff;font-size:11px;border-radius:4px;padding:1px 7px;margin-right:6px;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}
+  .tag.gold{background:var(--accent2);color:#3a2a00}
+  a{color:var(--accent)}
+  footer{text-align:center;margin-top:40px;font-size:12px;color:#9a8574;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}
+  .small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">AI × Wine Column — No.1</div>
+    <h1>セールで「本当に買う価値がある」ワインを、AIに全件チェックさせる</h1>
+    <p>AI×ワイン活用コラム 第1回 ｜ 2026年12月3日</p>
+  </header>
+
+  <img class="hero" src="images/2026-12-03.webp" alt="AIアシスタントと一緒にセールのワインを選ぶイラスト">
+
+  <section>
+    <h2>このコラムについて</h2>
+    <p>日々のワイン活動にAIアシスタント「Muse」をどう使うと便利か、実例とともに紹介するコラムです。第1回のテーマは<strong>セールの掘り出し物探し</strong>。やることはシンプルで、<strong>セールのリンクを見つけて、下のプロンプトのURL欄を差し替えて貼るだけ</strong>。あとはAIがセール対象を全件リストアップし、1本ずつ専門家の評価を照合して、「買う価値があるもの」だけを残してくれます。</p>
+    <p>今回は実際に開催中のセール（Cellar Door Aoyama「Winediamonds SALE」全品40% OFF）で、このプロンプトをそのまま実演しました。結果と、途中で見つかった落とし穴まで全部公開します。</p>
+    <h3>読者の手順は3つだけ</h3>
+    <ol>
+      <li>AIアシスタント Muse を使えるようにする</li>
+      <li>気になるセールのページのリンク（URL）をコピーする</li>
+      <li>下のプロンプトにURLを貼って、そのまま送信する</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>使い回せるプロンプト（全文）</h2>
+    <p>［ここにURLを貼る］の部分だけ、調べたいセールのURLに差し替えてください。条件の数字（92点、4.1、90点）は好みで変えても大丈夫です（変え方は後半で）。</p>
+    <div class="prompt">以下のセールページに載っているワインを全部調べて、「買う価値があるもの」だけを教えてください。
+セールURL：［ここにURLを貼る］
+
+進め方：
+1. セール対象を全件リストアップ（名前、ヴィンテージ、セール価格、定価）。値引きされていない商品が混ざっていたら指摘して
+2. 1件ずつ、次のどれかに当てはまるか確認。当てはまるものだけ残す
+　- 専門誌・評論家のスコア92点以上（媒体名と点数を明記）
+　- Vivino 4.1以上
+　- CellarTracker 90点以上
+3. スコアは必ずそのヴィンテージのものだけ。違う年の流用は禁止
+4. 複数評価の平均値は使わない。出典が1つに特定できる評価だけ
+5. 確認できないものは「未確認」として該当に入れない。数字を推測で作らない
+6. 残ったワインは日本の他通販と価格比較（同じワイン・同じヴィンテージ）
+7. 最後に「特におすすめ」順に理由つきで並べる
+
+注意：購入やカート追加はしない。調べるだけ</div>
+    <p class="small">ポイントは3〜5の厳密さです。「その年の評価だけ」「平均値でごまかさない」「分からなければ未確認と言う」。この3行があるかどうかで、結果の信頼性がまったく変わります。</p>
+  </section>
+
+  <section>
+    <h2>実演：Winediamonds SALE（全品40% OFF）を調べさせた</h2>
+    <p>対象は Cellar Door Aoyama の「<a href="https://cellardoorfinewine.jp/collections/wine-diamonds-sale">Winediamonds SALE</a>」。オーストラリアとニュージーランドを中心とした小規模ナチュラルワインのセールです。</p>
+    <div class="note"><strong>最初の教訓は、件数でした。</strong>コレクションの1ページ目には16件しか見えませんが、AIが奥のページまで全部たどると<strong>全142件</strong>ありました（全9ページ）。人間が1ページ目だけ見て「小さいセールだ」と判断すると、9割を見落とします。</div>
+    <p>142件を1本ずつ照合した結果、条件に当てはまったのは<strong>25件</strong>。内訳と落とし穴はこうなりました。</p>
+    <ul>
+      <li><strong>該当 25件</strong>（専門誌92点以上、またはVivino 4.1以上を確認）</li>
+      <li><strong>非該当 7件</strong>（評価は確認できたが、すべて基準未満）</li>
+      <li><strong>判定不能 110件</strong>（評価が確認できず「未確認」。理由は後述）</li>
+      <li><strong>値引きなし 6件</strong>（「全品40% OFF」のコレクション内なのに定価のまま）</li>
+      <li><strong>在庫切れ 1件</strong></li>
+    </ul>
+    <h3>該当した25件</h3>
+    <table>
+      <tr><th>ワイン</th><th>VT</th><th>セール価格（定価）</th><th>根拠スコア</th></tr>
+      <tr class="best"><td><span class="tag gold">一番のおすすめ</span>Gentle Folk Piccadilly Chardonnay</td><td>2023</td><td class="price">¥5,940（¥9,900）</td><td>Halliday 97点、The Wine Front 95+点</td></tr>
+      <tr><td>Gentle Folk Onkaparinga Sangiovese</td><td>2023</td><td class="price">¥5,940（¥9,900）</td><td>Halliday 96点、The Real Review 95点</td></tr>
+      <tr><td>Jamsheed Seville Syrah</td><td>2013</td><td class="price">¥5,148（¥8,580）</td><td>Decanter 95点、The Wine Front 93+点、Vivino 4.1（3条件クリア）</td></tr>
+      <tr><td>Jamsheed Pyren Syrah</td><td>2015</td><td class="price">¥5,148（¥8,580）</td><td>James Suckling 94点、Wine Spectator 93点</td></tr>
+      <tr><td>Ochota Barrels Price of Silence</td><td>2022</td><td class="price">¥4,092（¥6,820）</td><td>Wine Enthusiast 95点</td></tr>
+      <tr><td>Dormilona Tempranillo</td><td>2023</td><td class="price">¥4,290（¥7,150）</td><td>Halliday 94点、The Wine Front 93点</td></tr>
+      <tr><td>Ochota Barrels A Forest Pinot Noir</td><td>2021</td><td class="price">¥3,828（¥6,380）</td><td>James Suckling 94点</td></tr>
+      <tr><td>Ochota Barrels The Mark of Cain</td><td>2022</td><td class="price">¥3,960（¥6,600）</td><td>James Suckling 94点、Vivino 4.1</td></tr>
+      <tr><td>Gentle Folk Vin De Sofa</td><td>2021</td><td class="price">¥2,970（¥4,950）</td><td>Wine Enthusiast 93点</td></tr>
+      <tr><td>Tim Wildman Piggy Pop</td><td>2022</td><td class="price">¥3,300（¥5,500）</td><td>Decanter 93点</td></tr>
+      <tr><td>Tim Wildman Piggy Pop 1500ml</td><td>2022</td><td class="price">¥6,930（¥11,550）</td><td>Decanter 93点（通常ボトルと同一ワイン）</td></tr>
+      <tr><td>Ochota Barrels I am The Owl Syrah</td><td>2017</td><td class="price">¥3,828（¥6,380）</td><td>Wine Spectator 93点</td></tr>
+      <tr><td>Ochota Barrels Price of Silence</td><td>2021</td><td class="price">¥3,960（¥6,600）</td><td>James Suckling 93点</td></tr>
+      <tr><td>Ochota Barrels A Forest Pinot Noir</td><td>2022</td><td class="price">¥3,828（¥6,380）</td><td>Wine Enthusiast 93点</td></tr>
+      <tr><td>Ochota Barrels The Green Room Grenache Syrah</td><td>2022</td><td class="price">¥3,036（¥5,060）</td><td>James Suckling 93点</td></tr>
+      <tr><td>Ochota Barrels A Forest Pinot Noir</td><td>2017</td><td class="price">¥3,828（¥6,380）</td><td>James Suckling 93点</td></tr>
+      <tr><td>Ochota Barrels Texture Like Sun</td><td>2021</td><td class="price">¥2,970（¥4,950）</td><td>James Suckling 93点</td></tr>
+      <tr><td>Ochota Barrels Texture Like Sun</td><td>2022</td><td class="price">¥3,036（¥5,060）</td><td>James Suckling 93点</td></tr>
+      <tr><td>Ochota Barrels Texture Like Sun</td><td>2019</td><td class="price">¥2,970（¥4,950）</td><td>James Suckling 92点、Wine Enthusiast 92点</td></tr>
+      <tr><td>Ochota Barrels The Mark of Cain</td><td>2019</td><td class="price">¥3,630（¥6,050）</td><td>James Halliday 93点、James Suckling 92点</td></tr>
+      <tr><td>Ochota Barrels The Mark of Cain</td><td>2021</td><td class="price">¥3,630（¥6,050）</td><td>The Wine Front 92点</td></tr>
+      <tr><td>Jamsheed Seville Syrah</td><td>2016</td><td class="price">¥4,290（¥7,150）</td><td>Vivino 4.1</td></tr>
+      <tr><td>Cambridge Road Di Dove Sei</td><td>2014</td><td class="price">¥4,950（¥8,250）</td><td>Vivino 4.1</td></tr>
+      <tr><td>La Perdida Proscrito</td><td>2018</td><td class="price">¥2,640（¥4,400）</td><td>Vivino 4.2</td></tr>
+      <tr><td>Ochota Barrels Where's The Pope</td><td>2021</td><td class="price">¥6,600（定価）</td><td>The Wine Front 94点、Vivino 4.2 ※ただし値引きなし（下記参照）</td></tr>
+    </table>
+    <p><strong>価格比較の結果は意外なものでした。</strong>該当25件のうち24件は、日本の他の通販に同じヴィンテージの在庫がありませんでした。つまり今回は「他店より安い」ではなく「<strong>他店ではそもそも買えない</strong>」タイプの掘り出し物です。セール価格で買えること自体が価値、というケースもあるわけです。</p>
+    <div class="warn"><strong>落とし穴：</strong>Ochota Barrels Where's The Pope 2021 は The Wine Front 94点・Vivino 4.2 と今回屈指の評価なのに、<strong>値引きなしの定価販売</strong>でした。スコアが高いことと、セールで安いことは別物。1件ずつ定価と見比べる工程を省くと、こういう商品に定価で手を出しかねません。</div>
+  </section>
+
+  <section>
+    <h2>実演で分かった、AIの限界と注意点</h2>
+    <ul>
+      <li><strong>CellarTrackerは全滅でした。</strong>ログインの壁があり、142件すべて「未確認」。AIが「CT 90点以上」を確認できる場面は限られます。ここを無理に数字で埋めさせないのが「未確認ルール」の役目です</li>
+      <li><strong>他ヴィンテージの高スコアは流用されませんでした。</strong>たとえば Kenzie の高評価はすべて2024年のもの、Bernardo Estevez の Wine Advocate 高評価も他の年のもの。ルールがなければ「高評価のワイン」として混ざっていたはずです</li>
+      <li><strong>有料壁の内側のスコアは取れません。</strong>Halliday や The Wine Front の一部は、レビューの存在は分かっても点数が非表示でした</li>
+      <li><strong>商品名と実態が違うことがあります。</strong>Price of Silence は品種表記がありませんが実態は Gamay、The Mark of Cain は Pinot Meunier。AIは正式なキュヴェ名義で評価を探し直していました</li>
+      <li><strong>小規模ナチュラルワインは「評価が存在しない」のが常態</strong>です。110件の判定不能はAIの失敗ではなく、情報がないという事実そのもの。ここを正直に返してくれるかどうかが、AI選びの分かれ目だと思います</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>なぜ Muse が向いているか</h2>
+    <p>この作業は、実はAIなら何でもいいわけではありません。今回の実演で効いたのは次の点です。</p>
+    <ul>
+      <li><strong>リンクを渡すだけで、実際のショップを巡回する。</strong>ページの奥（今回は9ページ目まで）を全部たどり、値引きされていない混ざりものまで拾ってくる</li>
+      <li><strong>細かいルールを守らせ続けられる。</strong>「ヴィンテージ違いは使うな」「平均値でごまかすな」「分からなければ未確認と言え」。対話しながら条件を調整できるので、途中で「やっぱり予算5,000円以下で」と変えることもできる</li>
+      <li><strong>分からないことを分からないと言う。</strong>CellarTrackerの壁に当たれば「未確認」と返す。数字を作らないから、結果を検証できる</li>
+      <li><strong>知見が蓄積される。</strong>「K&Lのような小売サイトの商品ページに媒体名つきのスコアが載っている」といった発見を覚えていて、次の調査で最初から使ってくれる</li>
+      <li><strong>勝手に買わない。</strong>「調べるだけ」と言えば、カートに入れることもしない。この線引きがはっきりしているのは、地味に大事です</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>応用編：条件の変え方</h2>
+    <ul>
+      <li><strong>予算で絞る</strong>：「セール価格が5,000円以下のものだけ」と1行足す</li>
+      <li><strong>産地・品種で絞る</strong>：「対象はピノ・ノワールだけ」のように対象を限定する</li>
+      <li><strong>基準を厳しく／緩く</strong>：専門誌95点以上に上げれば「絶対の掘り出し物」だけに、90点に下げれば候補が広がる</li>
+      <li><strong>本数を決める</strong>：「最終的に、おすすめ順に上位5本だけ理由つきで」と締めると選びやすい</li>
+      <li><strong>飲み頃を聞く</strong>：「残ったワインについて、今飲むべきか寝かせるべきかも添えて」と足すのも便利</li>
+    </ul>
+    <p class="small">次回は、別のワイン活動へのAI活用を取り上げます。調査は2026年12月3日時点の情報です。価格・在庫は変わることがあります。この実演では購入は行っていません。</p>
+  </section>
+
+  <footer>AI×ワイン活用コラム 第1回 — 2026年12月3日 ｜ <a href="https://sunrise28000.github.io/">ワイン週刊ページ トップへ</a></footer>
+</div>
+</body>
+</html>
