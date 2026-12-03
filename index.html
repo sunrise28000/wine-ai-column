@@ -41,6 +41,13 @@
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
     font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin:12px 0;
   }
+  .copy-row{text-align:right;margin-top:12px}
+  .copy-btn{
+    background:var(--accent);color:#fff;border:none;border-radius:999px;
+    padding:8px 20px;font-size:13px;cursor:pointer;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+  }
+  .copy-btn:hover{opacity:.85}
   .note{background:#f7ecd7;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px;margin:12px 0}
   .warn{background:#fbeeee;border:1px solid #e3b7bc;border-radius:10px;padding:14px 18px;font-size:14px;margin:12px 0}
   table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
@@ -80,7 +87,8 @@
   <section>
     <h2>使い回せるプロンプト（全文）</h2>
     <p>［ここにURLを貼る］の部分だけ、調べたいセールのURLに差し替えてください。条件の数字（92点、4.1、90点）は好みで変えても大丈夫です（変え方は後半で）。</p>
-    <div class="prompt">以下のセールページに載っているワインを全部調べて、「買う価値があるもの」だけを教えてください。
+    <div class="copy-row"><button class="copy-btn" type="button" onclick="copyPrompt(this)">プロンプトをコピー</button></div>
+    <div class="prompt" id="promptText">以下のセールページに載っているワインを全部調べて、「買う価値があるもの」だけを教えてください。
 セールURL：［ここにURLを貼る］
 
 進め方：
@@ -181,5 +189,25 @@
 
   <footer>AI×ワイン活用コラム 第1回 — 2026年12月3日 ｜ <a href="https://sunrise28000.github.io/">ワイン週刊ページ トップへ</a></footer>
 </div>
+<script>
+function copyPrompt(btn){
+  var text = document.getElementById('promptText').innerText;
+  function done(){
+    btn.textContent = 'コピーしました ✓';
+    setTimeout(function(){ btn.textContent = 'プロンプトをコピー'; }, 2000);
+  }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e) { btn.textContent = 'コピーできませんでした'; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else { fallback(); }
+}
+</script>
 </body>
 </html>
